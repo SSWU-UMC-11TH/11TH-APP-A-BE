@@ -1,0 +1,17 @@
+# 테스트 전용 설정입니다. main의 application.yml과 "같은 파일 이름"이어야
+# 테스트 클래스패스에서 main 설정을 통째로 가립니다. (확장자가 다르면 둘 다 읽혀 섞입니다)
+spring:
+  datasource:
+    url: jdbc:h2:mem:umc_movie;MODE=MySQL;DB_CLOSE_DELAY=-1;DATABASE_TO_LOWER=TRUE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      # 테스트마다 메모리 DB의 스키마를 새로 만들어 엔티티 매핑도 함께 검증합니다.
+      ddl-auto: create-drop
+    open-in-view: false
+
+jwt:
+  secret: test-secret-for-context-loading-only
+  access-expiration: 3600
