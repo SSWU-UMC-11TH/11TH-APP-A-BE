@@ -35,3 +35,10 @@ out/
 
 ### VS Code ###
 .vscode/
+
+### 비밀 값 (절대 커밋 금지) ###
+*.pem
+.env
+.env.*
+*.env
+!*.env.example
