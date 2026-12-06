@@ -1,13 +1,20 @@
+# 모든 환경이 함께 쓰는 공통 설정입니다.
+# 환경마다 달라지는 값(DB 주소, 서버 바인딩)은 application-{profile}.yml에 둡니다.
+#   - 로컬: SPRING_PROFILES_ACTIVE=local (지정하지 않으면 local)
+#   - 운영: SPRING_PROFILES_ACTIVE=prod
 spring:
-  datasource:
-    url: jdbc:mysql://localhost:3306/umc_movie
-    username: root
-    password: ${DB_PASSWORD}
+  profiles:
+    default: local
   jpa:
     hibernate:
-      ddl-auto: validate
+      ddl-auto: validate # 준비된 스키마와 엔티티가 맞는지만 확인하고 테이블은 건드리지 않습니다
     open-in-view: false
 
 jwt:
   secret: ${JWT_SECRET} # 서명에 쓸 비밀키 (32자 이상). 코드에 직접 쓰지 않습니다
   access-expiration: ${JWT_ACCESS_EXPIRATION} # 토큰 유효시간(초)
+
+app:
+  cors:
+    # 브라우저가 응답을 읽을 수 있는 프론트 Origin 목록 (쉼표로 여러 개)
+    allowed-origins: ${FRONTEND_ORIGIN:http://localhost:5173}
